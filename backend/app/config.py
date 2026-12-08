@@ -34,6 +34,14 @@ class Settings(BaseSettings):
     # App
     APP_ENV: str = "development"
     LOG_LEVEL: str = "INFO"
+    SEED_DEMO_ADMIN: bool = False
+
+    def model_post_init(self, __context):
+        if self.APP_ENV.lower() == "production":
+            if len(self.SECRET_KEY) < 32 or self.SECRET_KEY.startswith("dev-secret"):
+                raise ValueError("Production requires a non-default SECRET_KEY of at least 32 characters")
+            if self.SEED_DEMO_ADMIN:
+                raise ValueError("Demo administrator seeding is disabled in production")
 
     @property
     def cors_origins_list(self) -> List[str]:

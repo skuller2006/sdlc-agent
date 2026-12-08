@@ -74,6 +74,11 @@ export default function DocumentEditor({ document: doc, onUpdate, onRegenerate, 
   const handleApprove = async () => {
     setApproving(true);
     try {
+      if (saveTimeout.current) clearTimeout(saveTimeout.current);
+      if (!editor) throw new Error('Editor is not ready');
+      await documentService.update(doc.id, {
+        content: editor.getJSON(), content_text: editor.getText(),
+      });
       await documentService.approve(doc.id, approveComments);
       setShowApproveModal(false);
       onUpdate();

@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from sqlalchemy import select
+from sqlalchemy import select, text
 
 from app.api.v1 import api_router
 from app.config import settings
@@ -25,13 +25,15 @@ async def lifespan(app: FastAPI):
     logger.info("Initializing SDLC database tables...")
     try:
         async with engine.begin() as conn:
-            await conn.run_sync(Base.metadata.create_all)
+            if settings.APP_ENV.lower() != "production":
+                await conn.run_sync(Base.metadata.create_all)
+            await conn.execute(text("SELECT 1"))
         logger.info("Database schema initialized successfully.")
 
         # Seed default demo administrator if database has no users
         async with AsyncSessionLocal() as session:
             res = await session.execute(select(User))
-            if not res.scalars().first():
+            if settings.SEED_DEMO_ADMIN and not res.scalars().first():
                 demo_user = User(
                     email="admin@sdlcagent.com",
                     username="admin",
@@ -42,9 +44,10 @@ async def lifespan(app: FastAPI):
                 )
                 session.add(demo_user)
                 await session.commit()
-                logger.info("Default account seeded: admin@sdlcagent.com / Password123!")
+                logger.info("Demo administrator seeded")
     except Exception as e:
-        logger.warning(f"Database schema auto-creation or user seed failed: {e}")
+        logger.exception("Database initialization failed")
+        raise
 
     os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
     yield
@@ -90,3 +93,13 @@ async def root():
 @app.get("/health", tags=["health"])
 async def health():
     return {"status": "ok"}
+
+
+@app.get("/ready", tags=["health"])
+async def ready():
+    try:
+        async with engine.connect() as conn:
+            await conn.execute(text("SELECT 1"))
+        return {"status": "ready"}
+    except Exception:
+        return JSONResponse(status_code=503, content={"status": "unavailable"})

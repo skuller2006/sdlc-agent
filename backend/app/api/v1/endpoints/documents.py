@@ -126,7 +126,7 @@ async def generate_business_specification(
         existing_doc.status = DocumentStatus.PROCESSING
         await db.commit()
 
-    ai_result = await generate_business_spec(
+    ai_result = await _generate_safely(generate_business_spec, existing_doc, db,
         project_name=project.name,
         project_description=project.description or "",
         requirements_json=req_json,
@@ -139,6 +139,8 @@ async def generate_business_specification(
     doc_title = ai_result.get("title", f"Business Specification — {project.name}")
 
     if existing_doc:
+        existing_doc.approved_version_id = None
+        await _invalidate_downstream(existing_doc, db)
         existing_doc.content = tiptap_content
         existing_doc.content_text = plain_text
         existing_doc.title = doc_title
@@ -230,7 +232,7 @@ async def generate_technical_specification(
         existing_tech.status = DocumentStatus.PROCESSING
         await db.commit()
 
-    ai_result = await generate_technical_spec(
+    ai_result = await _generate_safely(generate_technical_spec, existing_tech, db,
         project_name=project.name,
         business_spec_content=biz_content_text,
         requirements_json=req_json,
@@ -243,6 +245,7 @@ async def generate_technical_specification(
     doc_title = ai_result.get("title", f"Technical Specification — {project.name}")
 
     if existing_tech:
+        existing_tech.approved_version_id = None
         existing_tech.content = tiptap_content
         existing_tech.content_text = plain_text
         existing_tech.title = doc_title
@@ -262,7 +265,8 @@ async def generate_technical_specification(
         db.add(doc)
         await db.flush()
 
-    await _snapshot_version(doc, current_user.id, "AI-generated from approved business spec", db)
+    version = await _snapshot_version(doc, current_user.id, "AI-generated from approved business spec", db)
+    version.based_on_business_version_id = biz_doc.approved_version_id
     project.workflow_stage = WorkflowStage.TECHNICAL_SPEC
     await db.commit()
     await db.refresh(doc)
@@ -307,8 +311,8 @@ async def update_document(
     if doc.status == DocumentStatus.APPROVED:
         doc.status = DocumentStatus.DRAFT
 
-    await _snapshot_version(doc, current_user.id, "User edit", db)
     doc.current_version = bump_version(doc.current_version)
+    await _snapshot_version(doc, current_user.id, "User edit", db)
     await db.commit()
     await db.refresh(doc)
     return DocumentOut.model_validate(doc)
@@ -327,6 +331,9 @@ async def approve_document(
     current_user: User = Depends(get_current_user),
 ):
     doc = await _get_doc_or_404(document_id, current_user.id, db)
+
+    if doc.status not in (DocumentStatus.DRAFT, DocumentStatus.IN_REVIEW, DocumentStatus.CHANGES_REQUESTED):
+        raise HTTPException(status_code=409, detail="Document is not ready for approval")
 
     # Create immutable version snapshot
     ver = await _snapshot_version(doc, current_user.id, "Approved version", db)
@@ -373,6 +380,8 @@ async def request_document_changes(
     current_user: User = Depends(get_current_user),
 ):
     doc = await _get_doc_or_404(document_id, current_user.id, db)
+    doc.approved_version_id = None
+    await _invalidate_downstream(doc, db)
     doc.status = DocumentStatus.CHANGES_REQUESTED
     db.add(AuditLog(
         user_id=current_user.id,
@@ -445,6 +454,8 @@ async def restore_version(
     if not ver:
         raise HTTPException(status_code=404, detail="Version not found")
 
+    doc.approved_version_id = None
+    await _invalidate_downstream(doc, db)
     # Restore creates a new draft (does not delete history)
     doc.content = ver.content
     doc.content_text = ver.content_text
@@ -469,3 +480,30 @@ async def _find_doc(project_id: uuid.UUID, doc_type: DocumentType, db: AsyncSess
         )
     )
     return result.scalar_one_or_none()
+
+async def _invalidate_downstream(doc, db):
+    if doc.doc_type == DocumentType.BUSINESS_SPEC:
+        tech = await _find_doc(doc.project_id, DocumentType.TECHNICAL_SPEC, db)
+        if tech:
+            tech.status = DocumentStatus.OUTDATED
+            tech.approved_version_id = None
+
+
+async def _generate_safely(generator, existing, db, **kwargs):
+    try:
+        result = await generator(**kwargs)
+        sections = result.get("sections")
+        if not isinstance(sections, list) or not sections or any(
+            not isinstance(s, dict) or not isinstance(s.get("title"), str)
+            or not isinstance(s.get("content"), str) for s in sections
+        ):
+            raise ValueError("Invalid generated specification sections")
+        return result
+    except Exception as exc:
+        if existing:
+            existing.status = DocumentStatus.FAILED
+            existing.approved_version_id = None
+            await _invalidate_downstream(existing, db)
+            await db.commit()
+        raise HTTPException(status_code=502, detail="Specification generation failed; retry the request") from exc
+
