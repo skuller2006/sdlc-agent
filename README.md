@@ -301,3 +301,23 @@ CORS_ORIGINS=["http://localhost:5173","http://localhost:3000"]
 ##  License
 
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+### VS Code LM Proxy
+
+Start the installed extension with **LM Proxy: Start Server** (or its server command in the Command Palette). Keep VS Code and the proxy running. List available model IDs:
+
+```powershell
+(Invoke-RestMethod http://localhost:4000/openai/v1/models).data | Select-Object id
+```
+
+For Docker Desktop, configure the current PowerShell session before recreating the backend:
+
+```powershell
+$env:OPENAI_BASE_URL = 'http://host.docker.internal:4000/openai/v1'
+$env:OPENAI_MODEL = 'MODEL_ID_FROM_LIST'
+$env:OPENAI_JSON_MODE = 'false'
+docker compose up -d --force-recreate backend
+```
+
+No OpenAI key is required for an unauthenticated LM Proxy; the backend supplies a placeholder SDK key. If your proxy requires authentication, set OPENAI_API_KEY to its token. The base URL must include `/openai/v1`. For a backend running outside Docker, use `localhost` instead of `host.docker.internal`. To persist Docker settings, put these variables in a root `.env` file; for a non-container backend use `backend/.env`. Do not commit credentials.
+
+An empty base URL preserves direct OpenAI behavior. With neither a key nor a base URL, deterministic mock mode remains enabled. JSON mode should stay enabled for direct OpenAI; proxy mode relies on JSON instructions in the existing prompts. Model access depends on the models exposed by your installed extension and Copilot account.

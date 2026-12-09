@@ -1,6 +1,7 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { clsx } from 'clsx';
+import AIStatus from './AIStatus';
 
 interface NavItemDef {
   to: string;
@@ -59,6 +60,7 @@ export default function Layout({ children }: LayoutProps) {
           ))}
         </nav>
         <div className="workspace-account">
+          <AIStatus />
           <span className="account-avatar">{user?.username?.charAt(0).toUpperCase() ?? 'U'}</span>
           <span className="account-name">{user?.full_name || user?.username}<small>Your workspace</small></span>
           <button onClick={handleLogout} className="signout-button" title="Sign out" aria-label="Sign out">Sign out</button>

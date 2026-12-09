@@ -21,7 +21,10 @@ try:
     from openai import AsyncOpenAI
 
     _openai_client: Optional[AsyncOpenAI] = (
-        AsyncOpenAI(api_key=settings.OPENAI_API_KEY)
+        AsyncOpenAI(
+            api_key=settings.OPENAI_API_KEY.strip() or "lm-proxy",
+            base_url=settings.OPENAI_BASE_URL.strip() or None,
+        )
         if not settings.ai_mock_mode
         else None
     )
@@ -57,13 +60,17 @@ async def chat_completion(
             model=settings.OPENAI_MODEL,
             temperature=temp,
             max_tokens=tokens,
-            response_format={"type": response_format},
+            **({"response_format": {"type": response_format}} if settings.OPENAI_JSON_MODE else {}),
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
         )
         raw = response.choices[0].message.content or "{}"
+        # Some compatible proxies return fenced JSON despite JSON-only prompts.
+        raw = raw.strip()
+        if raw.startswith("```") and raw.endswith("```"):
+            raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
         return json.loads(raw)
     except Exception as exc:
         logger.error("AI provider error: %s", exc)

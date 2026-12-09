@@ -20,6 +20,8 @@ class Settings(BaseSettings):
 
     # OpenAI — empty string triggers mock mode
     OPENAI_API_KEY: str = ""
+    OPENAI_BASE_URL: str = ""
+    OPENAI_JSON_MODE: bool = True
     OPENAI_MODEL: str = "gpt-4o"
     OPENAI_TEMPERATURE: float = 0.3
     OPENAI_MAX_TOKENS: int = 8000
@@ -53,7 +55,7 @@ class Settings(BaseSettings):
     @property
     def ai_mock_mode(self) -> bool:
         """True when no real OpenAI key is supplied."""
-        return not self.OPENAI_API_KEY.strip()
+        return not (self.OPENAI_API_KEY.strip() or self.OPENAI_BASE_URL.strip())
 
 
 settings = Settings()

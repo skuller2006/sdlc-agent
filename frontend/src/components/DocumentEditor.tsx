@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useEditor, EditorContent } from '@tiptap/react';
-import StarterKit from '@tiptap/starter-kit';
+import { documentExtensions, formatDocument, parseMarkdown } from './documentMarkdown';
 import { useQueryClient } from '@tanstack/react-query';
 import { documentService } from '../services';
 import { Button, Card, Badge, Alert, Modal, Spinner } from './ui';
@@ -44,8 +44,8 @@ export default function DocumentEditor({ document: doc, onUpdate, onRegenerate, 
   const saveTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const editor = useEditor({
-    extensions: [StarterKit],
-    content: doc.content || { type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: doc.content_text || 'Start editing...' }] }] },
+    extensions: documentExtensions,
+    content: formatDocument(doc.content, doc.content_text || ''),
     editable: doc.status !== 'approved',
     onUpdate: () => {
       setSaveStatus('unsaved');
@@ -136,10 +136,7 @@ export default function DocumentEditor({ document: doc, onUpdate, onRegenerate, 
 
   const handleAcceptAI = () => {
     if (!editor || !aiResult) return;
-    editor.commands.setContent({
-      type: 'doc',
-      content: [{ type: 'paragraph', content: [{ type: 'text', text: aiResult.proposed }] }]
-    });
+    editor.commands.setContent(parseMarkdown(aiResult.proposed));
     setAiResult(null);
     setSaveStatus('unsaved');
   };
