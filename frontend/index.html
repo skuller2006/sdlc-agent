@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="en" class="dark">
   <head>
+    <script>
+      try {
+        const saved = localStorage.getItem('sdlc-theme');
+        const light = saved === 'light' || (!saved && matchMedia('(prefers-color-scheme: light)').matches);
+        document.documentElement.dataset.theme = light ? 'light' : 'dark';
+        document.documentElement.classList.toggle('dark', !light);
+      } catch { document.documentElement.dataset.theme = 'dark'; }
+    </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

@@ -180,14 +180,14 @@ export default function DocumentEditor({ document: doc, onUpdate, onRegenerate, 
           <div className="flex items-center gap-2 flex-wrap">
             {/* Save status */}
             <span className={clsx('text-xs', saveStatus === 'saved' ? 'text-emerald-400' : saveStatus === 'saving' ? 'text-amber-400' : 'text-surface-500')}>
-              {saveStatus === 'saved' ? '✓ Saved' : saveStatus === 'saving' ? '⏳ Saving...' : '● Unsaved'}
+              {saveStatus === 'saved' ? ' Saved' : saveStatus === 'saving' ? '⏳ Saving...' : '● Unsaved'}
             </span>
 
             {!isApproved && (
               <>
                 <Button variant="secondary" size="sm" onClick={handleAutosave} loading={saving}>Save</Button>
                 <Button variant="ghost" size="sm" onClick={() => setShowAIPanel(!showAIPanel)}>
-                  ✨ AI Improve
+                   AI Improve
                 </Button>
               </>
             )}
@@ -199,7 +199,7 @@ export default function DocumentEditor({ document: doc, onUpdate, onRegenerate, 
             {!isApproved && (
               <>
                 <Button variant="danger" size="sm" onClick={() => setShowChangesModal(true)}>Request Changes</Button>
-                <Button variant="success" size="sm" onClick={() => setShowApproveModal(true)}>✓ Approve</Button>
+                <Button variant="success" size="sm" onClick={() => setShowApproveModal(true)}> Approve</Button>
               </>
             )}
 
@@ -219,7 +219,7 @@ export default function DocumentEditor({ document: doc, onUpdate, onRegenerate, 
       {/* AI Panel */}
       {showAIPanel && !isApproved && (
         <Card className="border-primary-700/30 bg-primary-950/20">
-          <h3 className="text-sm font-semibold text-primary-300 mb-3">✨ AI Section Improvement</h3>
+          <h3 className="text-sm font-semibold text-primary-300 mb-3"> AI Section Improvement</h3>
           <p className="text-xs text-surface-400 mb-3">
             Select text in the editor (or leave unselected to use all content), then choose an action.
           </p>
@@ -302,7 +302,7 @@ export default function DocumentEditor({ document: doc, onUpdate, onRegenerate, 
           </div>
           <div className="flex justify-end gap-3">
             <Button variant="secondary" onClick={() => setShowApproveModal(false)}>Cancel</Button>
-            <Button variant="success" onClick={handleApprove} loading={approving}>✓ Approve Document</Button>
+            <Button variant="success" onClick={handleApprove} loading={approving}> Approve Document</Button>
           </div>
         </div>
       </Modal>

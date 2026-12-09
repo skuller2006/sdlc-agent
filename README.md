@@ -13,7 +13,7 @@
 
 ---
 
-## 🏛️ System Architecture
+##  System Architecture
 
 The platform is designed around a decoupled, modular architecture connecting a modern single-page frontend, a high-throughput asynchronous REST API, a relational storage engine with JSONB versioning, and an autonomous AI agent fleet with deterministic fallback mocks.
 
@@ -30,7 +30,7 @@ The platform is designed around a decoupled, modular architecture connecting a m
 
 ---
 
-## 🤖 Multi-Agent Orchestration & Interactions
+##  Multi-Agent Orchestration & Interactions
 
 The system coordinates 6 specialized AI agents across the software development lifecycle. Each agent has dedicated prompts, data contracts, and validation criteria to eliminate hallucinations and enforce engineering standards.
 
@@ -51,27 +51,27 @@ The system coordinates 6 specialized AI agents across the software development l
 
 ---
 
-## 🔄 7-Stage SDLC Pipeline & Review Gates
+##  7-Stage SDLC Pipeline & Review Gates
 
 Projects advance through a structured 7-stage workflow enforced by human-in-the-loop review gates:
 
 ```
-[1. Requirements] ──> [2. Clarification] ──> [3. Business Spec] ──> 🔒 Gate 1: Business Approval
+[1. Requirements] ──> [2. Clarification] ──> [3. Business Spec] ──>  Gate 1: Business Approval
                                                                                │
-[7. Export] <── 🔒 Gate 2: Technical Approval <── [5. Technical Spec] <────────┘
+[7. Export] <──  Gate 2: Technical Approval <── [5. Technical Spec] <────────┘
 ```
 
 1. **Requirements Intake**: Ingest raw project descriptions or upload files (`.pdf`, `.docx`, `.txt`).
 2. **Ambiguity Clarification**: Interactive Q&A loop where product owners clarify scope and edge cases.
 3. **Business Spec Generation**: AI produces IEEE 830 specification rendered in TipTap.
-4. **Business Approval Gate (🔒 Gate 1)**: Human sign-off creates an immutable snapshot. Technical spec generation remains locked until approved.
+4. **Business Approval Gate ( Gate 1)**: Human sign-off creates an immutable snapshot. Technical spec generation remains locked until approved.
 5. **Technical Spec Generation**: Generates architecture diagrams, database models, and API endpoints.
-6. **Technical Approval Gate (🔒 Gate 2)**: Engineering leads review and approve technical architecture.
+6. **Technical Approval Gate ( Gate 2)**: Engineering leads review and approve technical architecture.
 7. **Traceability & Export**: Bi-directional matrix mapping with single-click PDF, Word, and CSV export.
 
 ---
 
-## 🗄️ Data Model & Entity Architecture
+##  Data Model & Entity Architecture
 
 The relational schema provides auditability, versioning, and end-to-end traceability:
 
@@ -116,7 +116,7 @@ The relational schema provides auditability, versioning, and end-to-end traceabi
 
 ---
 
-## 🚀 Key Features
+##  Key Features
 
 * **Multi-Format Ingestion**: Upload `.pdf`, `.docx`, or `.txt` documents or paste unstructured text directly.
 * **Automated Requirements Extraction**: Deconstructs documents into discrete, testable requirement entities with confidence scores.
@@ -129,7 +129,7 @@ The relational schema provides auditability, versioning, and end-to-end traceabi
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 | Layer | Technologies |
 | :--- | :--- |
@@ -141,7 +141,7 @@ The relational schema provides auditability, versioning, and end-to-end traceabi
 
 ---
 
-## 📂 Project Structure
+##  Project Structure
 
 ```
 sdlc-agent/
@@ -183,7 +183,7 @@ sdlc-agent/
 
 ---
 
-## ⚡ Quickstart Guide
+##  Quickstart Guide
 
 ### Option 1: Docker Compose (Recommended)
 
@@ -245,7 +245,7 @@ Visit `http://localhost:5173` to register an account and start managing specific
 
 ---
 
-## 🧪 Running Automated Tests
+##  Running Automated Tests
 
 ### Backend Test Suite (Pytest)
 
@@ -272,7 +272,7 @@ Verifies TypeScript strict type safety and compiles production bundles.
 
 ---
 
-## ⚙️ Environment Variables
+##  Environment Variables
 
 Create a `.env` file inside the `backend/` directory:
 
@@ -298,6 +298,6 @@ CORS_ORIGINS=["http://localhost:5173","http://localhost:3000"]
 
 ---
 
-## 📄 License
+##  License
 
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.

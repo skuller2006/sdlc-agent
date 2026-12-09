@@ -385,7 +385,7 @@ export default function TraceabilityMatrix({ projectId }: TraceabilityMatrixProp
                 'w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg',
                 validationResult.valid ? 'bg-emerald-900 text-emerald-300' : 'bg-rose-900 text-rose-300'
               )}>
-                {validationResult.valid ? '✓' : '!'}
+                {validationResult.valid ? '' : '!'}
               </div>
               <div>
                 <p className="font-semibold text-base">
@@ -420,7 +420,7 @@ export default function TraceabilityMatrix({ projectId }: TraceabilityMatrixProp
                 <div className="space-y-2">
                   {validationResult.warnings.map((warn, i) => (
                     <div key={i} className="p-3 bg-amber-950/20 border border-amber-900/50 rounded-lg text-xs text-amber-300">
-                      ⚠ {warn.message || JSON.stringify(warn)}
+                      Warning: {warn.message || JSON.stringify(warn)}
                     </div>
                   ))}
                 </div>
@@ -593,7 +593,7 @@ export default function TraceabilityMatrix({ projectId }: TraceabilityMatrixProp
                     <ul className="text-xs text-surface-300 space-y-1">
                       {impactReport.impact_analysis.recommendations.map((rec, i) => (
                         <li key={i} className="flex items-start gap-1.5">
-                          <span className="text-emerald-500">✓</span>
+                          <span className="text-emerald-500"></span>
                           <span>{rec}</span>
                         </li>
                       ))}

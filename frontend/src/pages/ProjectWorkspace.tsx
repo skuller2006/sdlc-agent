@@ -223,7 +223,7 @@ function RequirementsTab({ project, onNavigateTab }: { project: Project; onNavig
             onClick={handleInsertSample}
             className="text-xs text-primary-400 hover:text-primary-300"
           >
-            💡 Insert Sample Prompt
+             Insert Sample Prompt
           </Button>
         </div>
         <div className="space-y-4">
@@ -273,7 +273,7 @@ function RequirementsTab({ project, onNavigateTab }: { project: Project; onNavig
                       onClick={(e) => { e.preventDefault(); e.stopPropagation(); setFile(null); }}
                       className="text-red-400 hover:text-red-300 text-xs font-bold ml-1"
                     >
-                      ✕ Remove
+                       Remove
                     </button>
                   </div>
                 ) : (
@@ -360,7 +360,7 @@ function RequirementsTab({ project, onNavigateTab }: { project: Project; onNavig
             {analyzeResult.ambiguous_items && analyzeResult.ambiguous_items.length > 0 && (
               <div className="bg-amber-950/20 border border-amber-800/40 p-3.5 rounded-xl">
                 <p className="text-xs font-semibold text-amber-300 uppercase tracking-wider mb-2">
-                  ⚠️ Ambiguous Statements ({analyzeResult.ambiguous_items.length})
+                  Warning: Ambiguous Statements ({analyzeResult.ambiguous_items.length})
                 </p>
                 <ul className="space-y-1.5 text-xs text-amber-200/90 list-disc list-inside">
                   {analyzeResult.ambiguous_items.map((item: string, i: number) => (
@@ -374,7 +374,7 @@ function RequirementsTab({ project, onNavigateTab }: { project: Project; onNavig
             {analyzeResult.open_questions && analyzeResult.open_questions.length > 0 && (
               <div className="bg-blue-950/20 border border-blue-800/40 p-3.5 rounded-xl">
                 <p className="text-xs font-semibold text-blue-300 uppercase tracking-wider mb-2">
-                  ❓ High-Priority Inquiries ({analyzeResult.open_questions.length})
+                   High-Priority Inquiries ({analyzeResult.open_questions.length})
                 </p>
                 <ul className="space-y-1.5 text-xs text-blue-200/90 list-disc list-inside">
                   {analyzeResult.open_questions.map((item: string, i: number) => (
@@ -388,7 +388,7 @@ function RequirementsTab({ project, onNavigateTab }: { project: Project; onNavig
             {analyzeResult.missing_information && analyzeResult.missing_information.length > 0 && (
               <div className="bg-purple-950/20 border border-purple-800/40 p-3.5 rounded-xl">
                 <p className="text-xs font-semibold text-purple-300 uppercase tracking-wider mb-2">
-                  📋 Missing Information ({analyzeResult.missing_information.length})
+                   Missing Information ({analyzeResult.missing_information.length})
                 </p>
                 <ul className="space-y-1.5 text-xs text-purple-200/90 list-disc list-inside">
                   {analyzeResult.missing_information.map((item: string, i: number) => (
@@ -402,7 +402,7 @@ function RequirementsTab({ project, onNavigateTab }: { project: Project; onNavig
             {analyzeResult.risks && analyzeResult.risks.length > 0 && (
               <div className="bg-red-950/20 border border-red-800/40 p-3.5 rounded-xl">
                 <p className="text-xs font-semibold text-red-300 uppercase tracking-wider mb-2">
-                  🛡️ Identified Risks ({analyzeResult.risks.length})
+                   Identified Risks ({analyzeResult.risks.length})
                 </p>
                 <ul className="space-y-1.5 text-xs text-red-200/90 list-disc list-inside">
                   {analyzeResult.risks.map((item: string, i: number) => (
@@ -564,14 +564,14 @@ function RequirementsTab({ project, onNavigateTab }: { project: Project; onNavig
                       onClick={() => setEditingReq(req)}
                       title="Edit Requirement"
                     >
-                      ✏️ Edit
+                       Edit
                     </Button>
                     <button
                       onClick={() => handleDeleteRequirement(req.id, req.req_id)}
                       className="text-xs text-surface-500 hover:text-red-400 p-1.5 transition-colors"
                       title="Delete Requirement"
                     >
-                      🗑️
+                      Delete
                     </button>
                   </div>
                 </div>
@@ -909,7 +909,7 @@ function ClarificationTab({ project, onNavigateTab }: { project: Project; onNavi
               onClick={handleRegenerate}
               loading={regenerating}
             >
-              🔄 Refresh Questions
+               Refresh Questions
             </Button>
             <Button
               variant="primary"
@@ -918,7 +918,7 @@ function ClarificationTab({ project, onNavigateTab }: { project: Project; onNavi
               loading={applying}
               disabled={answeredCount === 0}
             >
-              ⚡ Apply Answers to Requirements
+               Apply Answers to Requirements
             </Button>
           </div>
         </div>
@@ -1067,7 +1067,7 @@ function ClarificationTab({ project, onNavigateTab }: { project: Project; onNavi
                           : 'border-surface-700 text-surface-400 hover:text-surface-200'
                       )}
                     >
-                      {isSkipped ? '✓ Marked Undecided' : 'Mark as Undecided'}
+                      {isSkipped ? ' Marked Undecided' : 'Mark as Undecided'}
                     </button>
                     <Button
                       size="sm"

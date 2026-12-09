@@ -48,7 +48,7 @@ export default function Layout({ children }: LayoutProps) {
     <div className="app-shell">
       <header className="workspace-header">
         <NavLink to="/dashboard" className="workspace-brand" aria-label="SDLC Agent home">
-          <span className="brand-mark" aria-hidden="true">S<span>↗</span></span>
+          <span className="brand-mark" aria-hidden="true">S</span>
           <span>SDLC Agent<small>Specification workspace</small></span>
         </NavLink>
         <nav className="workspace-nav" aria-label="Main navigation">
@@ -61,7 +61,7 @@ export default function Layout({ children }: LayoutProps) {
         <div className="workspace-account">
           <span className="account-avatar">{user?.username?.charAt(0).toUpperCase() ?? 'U'}</span>
           <span className="account-name">{user?.full_name || user?.username}<small>Your workspace</small></span>
-          <button onClick={handleLogout} className="signout-button" title="Sign out" aria-label="Sign out">↗</button>
+          <button onClick={handleLogout} className="signout-button" title="Sign out" aria-label="Sign out">Sign out</button>
         </div>
       </header>
       <div className="workspace-context"><span>WORKSPACE / SPECIFICATIONS</span><span>From requirements to reviewed decisions</span></div>
