@@ -45,6 +45,8 @@ async def list_projects(
     filters = [Project.owner_id == current_user.id]
     if status:
         filters.append(Project.status == status)
+    else:
+        filters.append(Project.status != ProjectStatus.DELETED)
 
     count_result = await db.execute(
         select(func.count()).select_from(Project).where(*filters)

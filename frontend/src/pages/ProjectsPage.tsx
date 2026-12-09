@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { projectService } from '../services';
+import ProjectActions from '../components/ProjectActions';
 import { Button, Card, Badge, EmptyState, SkeletonCard, Modal, Input } from '../components/ui';
 import type { Project, WorkflowStage, ProjectStatus } from '../types';
 import { WORKFLOW_STAGES } from '../types';
@@ -211,6 +212,7 @@ export default function ProjectsPage() {
 
               <div className="pt-4 border-t border-surface-800/70 mt-4">
                 <WorkflowIndicator stage={project.workflow_stage} />
+                <ProjectActions project={project} />
                 <div className="flex items-center justify-between text-xs text-surface-500 mt-3">
                   <span>Updated {new Date(project.updated_at).toLocaleDateString()}</span>
                   <span className="text-primary-400 font-medium group-hover:translate-x-0.5 transition-transform">

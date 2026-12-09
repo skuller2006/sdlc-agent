@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '../contexts/AuthContext';
 import { projectService } from '../services';
+import ProjectActions from '../components/ProjectActions';
 import { Button, Card, Badge, EmptyState, SkeletonCard, Modal, Input, Textarea } from '../components/ui';
 import type { Project, WorkflowStage } from '../types';
 import { WORKFLOW_STAGES } from '../types';
@@ -56,6 +57,7 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: () => vo
       <p className="text-xs text-surface-600 mt-3">
         Updated {new Date(project.updated_at).toLocaleDateString()}
       </p>
+      <ProjectActions project={project} />
     </div>
   );
 }

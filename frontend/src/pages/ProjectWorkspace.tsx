@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react';
+import ProjectActions from '../components/ProjectActions';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
@@ -1262,6 +1263,7 @@ export default function ProjectWorkspace() {
             </button>
             <h1 className="text-2xl font-bold text-surface-50">{project.name}</h1>
             {project.description && <p className="text-surface-400 text-sm mt-0.5">{project.description}</p>}
+            <ProjectActions project={project} onDeleted={() => navigate('/dashboard')} />
           </div>
           <div className="flex items-center gap-2">
             {project.business_domain && (
