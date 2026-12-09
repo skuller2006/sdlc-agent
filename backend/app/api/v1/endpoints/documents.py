@@ -494,7 +494,7 @@ async def _generate_safely(generator, existing, db, **kwargs):
         result = await generator(**kwargs)
         sections = result.get("sections")
         if not isinstance(sections, list) or not sections or any(
-            not isinstance(s, dict) or not isinstance(s.get("title"), str)
+            not isinstance(s, dict) or not isinstance(s.get("heading") or s.get("title"), str)
             or not isinstance(s.get("content"), str) for s in sections
         ):
             raise ValueError("Invalid generated specification sections")

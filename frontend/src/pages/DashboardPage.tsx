@@ -94,14 +94,14 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="p-8 animate-fade-in">
+    <div className="p-8 animate-fade-in dashboard-page">
       {/* Header */}
       <div className="flex items-start justify-between mb-8">
         <div>
           <h1 className="text-3xl font-bold text-surface-50">
-            Welcome back, <span className="text-gradient">{user?.full_name?.split(' ')[0] || user?.username}</span>
+            Your work, in focus.
           </h1>
-          <p className="text-surface-400 mt-1">Manage your specification projects and AI-generated documents.</p>
+          <p className="text-surface-400 mt-1">Turn open questions into clear, reviewed specifications.</p>
         </div>
         <Button onClick={() => setShowCreate(true)} size="lg">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -112,13 +112,13 @@ export default function DashboardPage() {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-3 gap-4 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 dashboard-stats">
         {[
           { label: 'Total Projects', value: data?.meta.total ?? 0, color: 'text-primary-400' },
           { label: 'Active', value: projects.filter((p) => p.status === 'active').length, color: 'text-emerald-400' },
           { label: 'In Progress', value: projects.filter((p) => p.workflow_stage !== 'requirements').length, color: 'text-amber-400' },
         ].map((stat) => (
-          <Card key={stat.label} className="text-center">
+          <Card key={stat.label} className="dashboard-stat">
             <p className={clsx('text-3xl font-bold', stat.color)}>{stat.value}</p>
             <p className="text-surface-400 text-sm mt-1">{stat.label}</p>
           </Card>

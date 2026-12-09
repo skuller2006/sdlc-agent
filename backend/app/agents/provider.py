@@ -75,6 +75,14 @@ def _mock_response(system_prompt: str, user_prompt: str) -> Dict[str, Any]:
     logger.info("[MOCK MODE] Returning stub AI response")
     sp = system_prompt.lower()
 
+    # Route by the declared role before inspecting incidental cross-references.
+    # Business prompts mention clarification; technical prompts mention business specs.
+    role = sp.splitlines()[0] if sp else ""
+    if "technical specification" in role:
+        return _mock_technical_spec()
+    if "business specification" in role:
+        return _mock_business_spec()
+
     if "clarification" in sp:
         return _mock_clarification(user_prompt)
     if "requirement" in sp and "extract" in sp:
